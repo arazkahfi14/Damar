@@ -1,3 +1,9 @@
+# Nexus
+
+Nexus adalah rebrand dari Damar oleh Wises Technology, berlisensi MIT. Atribusi dan lisensi asli tetap dipertahankan di berkas LICENSE dan COPYRIGHT.
+
+---
+
 # Damar
 
 **A Super AI Agent that knows itself, its home, and your computer.**
