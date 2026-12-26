@@ -1,0 +1,28 @@
+name: Build Damar Windows
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Tauri CLI
+        run: npm install -g @tauri-apps/cli@^2
+      - name: Build Tauri app
+        working-directory: rust
+        run: tauri build --bundles nsis
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-out | Out-Null
+          Copy-Item rust/target/release/bundle/nsis/*.exe dist-out/
+          Copy-Item rust/target/release/damar.exe dist-out/Damar-portable.exe
+          Get-ChildItem dist-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: damar-windows
+          path: dist-out/
